@@ -20,25 +20,26 @@ import Login from './pages/Login';
 import './App.css';
 import BNC from './pages/BNC';
 import WeddingInvitation from './pages/WeddingInvitation';
+import Chatbot from './components/Chatbot';
 
 function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(() => localStorage.getItem('hrisLoggedIn') === 'true');
-  const publicPath = window.location.pathname.replace('/hris-app', '');
+  const [isLoggedIn, setIsLoggedIn] = useState(() => localStorage.getItem('weddingLoggedIn') === 'true');
+  const publicPath = window.location.pathname.replace('/', '');
   const isPublicInvitation = publicPath === '/' || publicPath === '/wedding';
-  const showHrisShell = isLoggedIn && !isPublicInvitation;
+  const showWeddingShell = isLoggedIn && !isPublicInvitation;
 
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
   };
 
   const handleLogin = () => {
-    localStorage.setItem('hrisLoggedIn', 'true');
+    localStorage.setItem('weddingLoggedIn', 'true');
     setIsLoggedIn(true);
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('hrisLoggedIn');
+    localStorage.removeItem('weddingLoggedIn');
     setIsLoggedIn(false);
   };
 
@@ -47,10 +48,10 @@ function App() {
   };
 
   return (
-    <Router basename="/hris-app">
+    <Router basename="/wedding">
       <Box sx={{ display: 'flex' }}>
         <CssBaseline />
-        {showHrisShell && (
+        {showWeddingShell && (
           <AppBar
             position="fixed"
             sx={{
@@ -72,19 +73,19 @@ function App() {
           </AppBar>
         )}
 
-        {showHrisShell && <Sidebar mobileOpen={mobileOpen} onClose={handleDrawerToggle} />}
+        {showWeddingShell && <Sidebar mobileOpen={mobileOpen} onClose={handleDrawerToggle} />}
 
         <Box
           component="main"
           sx={{
             flexGrow: 1,
-            p: showHrisShell ? 3 : 0,
+            p: showWeddingShell ? 3 : 0,
             width: '100%',
             transition: 'width 0.3s ease',
           }}
         >
-          {showHrisShell && <Toolbar />}
-          <Box sx={{ width: '100%', maxWidth: '100%', mx: 0, px: showHrisShell ? { xs: 1, sm: 2 } : 0 }}>
+          {showWeddingShell && <Toolbar />}
+          <Box sx={{ width: '100%', maxWidth: '100%', mx: 0, px: showWeddingShell ? { xs: 1, sm: 2 } : 0 }}>
             <Routes>
               <Route
                 path="/"
@@ -107,6 +108,7 @@ function App() {
             </Routes>
           </Box>
         </Box>
+        <Chatbot />
       </Box>
     </Router>
   );

@@ -33,7 +33,7 @@
     transform: rotate(0deg);
   }
 
-  /* The public wedding invitation owns the full viewport without the HRIS shell. */
+  /* The public wedding invitation owns the full viewport without the admin shell. */
   .invitation {
     margin: calc(-1 * 8px);
     width: calc(100% + 16px);

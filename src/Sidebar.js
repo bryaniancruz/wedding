@@ -145,7 +145,7 @@ function Sidebar({ mobileOpen, onClose }) {
       <Toolbar sx={{ justifyContent: sidebarOpen ? 'space-between' : 'center' }}>
         {sidebarOpen && (
           <Typography variant="h6" noWrap sx={{ fontWeight: 700 }}>
-            HRIS-APP
+            WEDDING
           </Typography>
         )}
         <Tooltip title={sidebarOpen ? 'Collapse' : 'Expand'} placement="right">
