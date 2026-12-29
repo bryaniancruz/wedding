@@ -22,6 +22,20 @@
   font: inherit;
 }
 
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 850ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms),
+    transform 850ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .invitation-nav {
   display: none;
 }
@@ -104,6 +118,18 @@
   transform: scale(1);
 }
 
+.hero::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 42%, transparent 0 28%, rgba(45,28,34,.12) 58%, rgba(45,28,34,.48) 100%),
+    linear-gradient(90deg, rgba(45,28,34,.16), transparent 28%, transparent 72%, rgba(45,28,34,.16));
+  pointer-events: none;
+  animation: hero-vignette 1.8s ease-out both;
+}
+
 .slideshow-dots {
   position: absolute;
   z-index: 4;
@@ -144,6 +170,72 @@
   z-index: 2;
   margin-top: 58px;
   text-shadow: 0 2px 24px rgba(45,28,34,.3);
+}
+
+.hero-content .eyebrow {
+  opacity: 0;
+  animation: hero-rise 900ms cubic-bezier(.22,1,.36,1) 250ms forwards;
+}
+
+.hero-content h1 span,
+.hero-content h1 em,
+.hero-content .hero-rule,
+.hero-content .hero-date {
+  opacity: 0;
+  animation: hero-rise 1100ms cubic-bezier(.22,1,.36,1) forwards;
+}
+
+.hero-content h1 span:first-child {
+  animation-delay: 550ms;
+}
+
+.hero-content h1 em {
+  animation-delay: 850ms;
+}
+
+.hero-content h1 span:last-child {
+  animation-delay: 1050ms;
+}
+
+.hero-content .hero-rule {
+  animation-delay: 1250ms;
+}
+
+.hero-content .hero-date {
+  animation-delay: 1450ms;
+}
+
+.hero-overlay {
+  animation: hero-frame 1.6s cubic-bezier(.22,1,.36,1) 150ms both;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(28px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hero-vignette {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes hero-frame {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .eyebrow,
@@ -1042,6 +1134,25 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero::after,
+  .hero-overlay,
+  .hero-content .eyebrow,
+  .hero-content h1 span,
+  .hero-content h1 em,
+  .hero-content .hero-rule,
+  .hero-content .hero-date {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    animation: none;
+  }
+
   .hero-slide,
   .scroll-cue i {
     transition: none;
