@@ -1,15 +1,15 @@
 {
   "files": {
-    "main.css": "/hris-app/static/css/main.5cf9e709.css",
-    "main.js": "/hris-app/static/js/main.331bb77c.js",
+    "main.css": "/hris-app/static/css/main.cec89399.css",
+    "main.js": "/hris-app/static/js/main.100c8028.js",
     "static/js/453.71c876a1.chunk.js": "/hris-app/static/js/453.71c876a1.chunk.js",
     "index.html": "/hris-app/index.html",
-    "main.5cf9e709.css.map": "/hris-app/static/css/main.5cf9e709.css.map",
-    "main.331bb77c.js.map": "/hris-app/static/js/main.331bb77c.js.map",
+    "main.cec89399.css.map": "/hris-app/static/css/main.cec89399.css.map",
+    "main.100c8028.js.map": "/hris-app/static/js/main.100c8028.js.map",
     "453.71c876a1.chunk.js.map": "/hris-app/static/js/453.71c876a1.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.5cf9e709.css",
-    "static/js/main.331bb77c.js"
+    "static/css/main.cec89399.css",
+    "static/js/main.100c8028.js"
   ]
 }
