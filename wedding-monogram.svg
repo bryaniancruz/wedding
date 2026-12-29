@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="32" fill="#24372f"/>
-  <text x="32" y="39" text-anchor="middle" fill="#fbfaf7" font-family="Georgia, serif" font-size="24">R<tspan fill="#b89b67" font-style="italic" font-size="18">&amp;</tspan>B</text>
+  <rect width="64" height="64" rx="32" fill="#49343a"/>
+  <text x="32" y="39" text-anchor="middle" fill="#fcf9f7" font-family="Georgia, serif" font-size="24">R<tspan fill="#b77c7d" font-style="italic" font-size="18">&amp;</tspan>B</text>
 </svg>
