@@ -5,7 +5,6 @@ import {
   CssBaseline,
   IconButton,
   Toolbar,
-  Typography,
 } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
@@ -20,10 +19,14 @@ import Logout from './pages/Logout';
 import Login from './pages/Login';
 import './App.css';
 import BNC from './pages/BNC';
+import WeddingInvitation from './pages/WeddingInvitation';
 
 function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(() => localStorage.getItem('hrisLoggedIn') === 'true');
+  const publicPath = window.location.pathname.replace('/hris-app', '');
+  const isPublicInvitation = publicPath === '/' || publicPath === '/wedding';
+  const showHrisShell = isLoggedIn && !isPublicInvitation;
 
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
@@ -47,7 +50,7 @@ function App() {
     <Router basename="/hris-app">
       <Box sx={{ display: 'flex' }}>
         <CssBaseline />
-        {isLoggedIn && (
+        {showHrisShell && (
           <AppBar
             position="fixed"
             sx={{
@@ -69,24 +72,25 @@ function App() {
           </AppBar>
         )}
 
-        {isLoggedIn && <Sidebar mobileOpen={mobileOpen} onClose={handleDrawerToggle} />}
+        {showHrisShell && <Sidebar mobileOpen={mobileOpen} onClose={handleDrawerToggle} />}
 
         <Box
           component="main"
           sx={{
             flexGrow: 1,
-            p: isLoggedIn ? 3 : 0,
+            p: showHrisShell ? 3 : 0,
             width: '100%',
             transition: 'width 0.3s ease',
           }}
         >
-          {isLoggedIn && <Toolbar />}
+          {showHrisShell && <Toolbar />}
           <Box sx={{ width: '100%', maxWidth: '100%', mx: 0, px: { xs: 1, sm: 2 } }}>
             <Routes>
               <Route
                 path="/"
-                element={isLoggedIn ? <Navigate to="/dashboard" replace /> : <Login onLogin={handleLogin} />}
+                element={<WeddingInvitation />}
               />
+              <Route path="/wedding" element={<WeddingInvitation />} />
               <Route
                 path="/login"
                 element={isLoggedIn ? <Navigate to="/dashboard" replace /> : <Login onLogin={handleLogin} />}
@@ -97,7 +101,8 @@ function App() {
               <Route path="/profile" element={<RequireAuth><Profile /></RequireAuth>} />
               <Route path="/settings" element={<RequireAuth><Settings /></RequireAuth>} />
               <Route path="/help" element={<RequireAuth><Help /></RequireAuth>} />
-               <Route path="/bnc" element={<RequireAuth><BNC /></RequireAuth>} />
+               <Route path="/roulette" element={<RequireAuth><BNC /></RequireAuth>} />
+               <Route path="/bnc" element={<Navigate to="/roulette" replace />} />
               <Route path="/logout" element={<RequireAuth><Logout onLogout={handleLogout} /></RequireAuth>} />
             </Routes>
           </Box>

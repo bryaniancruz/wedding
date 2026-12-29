@@ -21,6 +21,7 @@ import SettingsIcon from '@mui/icons-material/Settings';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import LogoutIcon from '@mui/icons-material/Logout';
 import HelpIcon from '@mui/icons-material/Help';
+import CasinoOutlinedIcon from '@mui/icons-material/CasinoOutlined';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -32,7 +33,7 @@ const menuItems = [
   { label: 'Dashboard', icon: DashboardIcon, id: 'dashboard', path: '/dashboard' },
   { label: 'Analytics', icon: AnalyticsIcon, id: 'analytics', path: '/analytics' },
   { label: 'Users', icon: PeopleIcon, id: 'users', path: '/users' },
-  { label: 'BNC', icon: PeopleIcon, id: 'bnc', path: '/bnc' },
+  { label: 'Roulette', icon: CasinoOutlinedIcon, id: 'roulette', path: '/roulette' },
 ];
 
 const settingsItems = [
