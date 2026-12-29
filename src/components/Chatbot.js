@@ -3,6 +3,41 @@ import './Chatbot.css';
 
 const quickQuestions = ['Who is the bride?', 'Who is the groom?', 'When is the wedding?', 'How do I RSVP?'];
 
+const CoupleBearIcon = ({ compact = false }) => (
+  <svg
+    className={compact ? 'couple-bear-icon couple-bear-icon--compact' : 'couple-bear-icon'}
+    viewBox="0 0 96 64"
+    aria-hidden="true"
+  >
+    <g className="couple-bear couple-bear--one">
+      <circle className="bear-ear" cx="18" cy="17" r="10" />
+      <circle className="bear-ear" cx="46" cy="17" r="10" />
+      <circle className="bear-head" cx="32" cy="31" r="23" />
+      <ellipse className="bear-muzzle" cx="32" cy="37" rx="13" ry="10" />
+      <circle className="bear-eye" cx="24" cy="29" r="2.5" />
+      <circle className="bear-eye" cx="40" cy="29" r="2.5" />
+      <circle className="bear-nose" cx="32" cy="35" r="3" />
+      <path className="bear-mouth" d="M32 38v3m0 0c-3 0-5-2-5-4m5 4c3 0 5-2 5-4" />
+      <ellipse className="bear-paw" cx="18" cy="48" rx="7" ry="9" />
+      <ellipse className="bear-paw" cx="46" cy="48" rx="7" ry="9" />
+    </g>
+    <g transform="translate(32 0)">
+      <g className="couple-bear couple-bear--two">
+        <circle className="bear-ear" cx="18" cy="17" r="10" />
+        <circle className="bear-ear" cx="46" cy="17" r="10" />
+        <circle className="bear-head" cx="32" cy="31" r="23" />
+        <ellipse className="bear-muzzle" cx="32" cy="37" rx="13" ry="10" />
+        <circle className="bear-eye" cx="24" cy="29" r="2.5" />
+        <circle className="bear-eye" cx="40" cy="29" r="2.5" />
+        <circle className="bear-nose" cx="32" cy="35" r="3" />
+        <path className="bear-mouth" d="M32 38v3m0 0c-3 0-5-2-5-4m5 4c3 0 5-2 5-4" />
+        <ellipse className="bear-paw" cx="18" cy="48" rx="7" ry="9" />
+        <ellipse className="bear-paw" cx="46" cy="48" rx="7" ry="9" />
+      </g>
+    </g>
+  </svg>
+);
+
 const getAnswer = (question) => {
   const text = question.toLowerCase();  
   if (text.includes('bride') || text.includes('brides') || text.includes('her name')) {
@@ -73,17 +108,23 @@ function Chatbot() {
       {open && (
         <section className="chatbot-panel" aria-label="Wedding assistant">
           <header className="chatbot-header">
-            <div>
-              <strong>Wedding Assistant</strong>
-              <span>Here to help</span>
+            <div className="chatbot-identity">
+              <CoupleBearIcon />
+              <div>
+                <strong>Reception Desk</strong>
+                <span><i /> HERE TO HELP</span>
+              </div>
             </div>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close chat">×</button>
           </header>
 
           <div className="chatbot-messages">
             {messages.map((message) => (
-              <div className={`chatbot-message ${message.from}`} key={message.id}>
-                {message.text}
+              <div className={`chatbot-message-row ${message.from}`} key={message.id}>
+                {message.from === 'bot' && <span className="chatbot-bot-avatar"><CoupleBearIcon compact /></span>}
+                <div className={`chatbot-message ${message.from}`}>
+                  {message.text}
+                </div>
               </div>
             ))}
             <div ref={messagesEndRef} />
@@ -102,10 +143,12 @@ function Chatbot() {
               value={input}
               onChange={(event) => setInput(event.target.value)}
               aria-label="Ask the wedding assistant"
-              placeholder="Ask a question..."
+              placeholder="How can I help you?"
               autoFocus
             />
-            <button type="submit" disabled={!input.trim()} aria-label="Send message">Send</button>
+            <button type="submit" disabled={!input.trim()} aria-label="Send message">
+              <span>▶</span>
+            </button>
           </form>
         </section>
       )}
@@ -117,7 +160,7 @@ function Chatbot() {
         aria-label={open ? 'Close wedding assistant' : 'Open wedding assistant'}
         aria-expanded={open}
       >
-        {open ? '×' : '💬'}
+        {open ? '×' : <CoupleBearIcon />}
       </button>
     </div>
   );

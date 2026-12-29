@@ -3,6 +3,7 @@ import './WeddingInvitation.css';
 
 const weddingDate = new Date('2027-09-11T15:30:00');
 const rsvpScriptUrl = process.env.REACT_APP_RSVP_SCRIPT_URL;
+const rsvpNamesStorageKey = 'wedding-rsvp-names';
 const ceremonyMapUrl =
   'https://www.google.com/maps?q=Sta.%20Rita%20de%20Cascia%20Parish%20(Diocese%20of%20Cubao)&z=15&output=embed';
 const ceremonyDirectionsUrl =
@@ -47,6 +48,7 @@ function WeddingInvitation() {
   const [guestName, setGuestName] = useState('');
   const [contactNumber, setContactNumber] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [submittedName, setSubmittedName] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [timeLeft, setTimeLeft] = useState({});
@@ -124,6 +126,20 @@ function WeddingInvitation() {
   const handleRsvp = async (event) => {
     event.preventDefault();
     if (!guestName.trim() || !attendance || submitting) return;
+    const normalizedName = guestName.trim().replace(/\s+/g, ' ').toLowerCase();
+    let savedNames = [];
+
+    try {
+      savedNames = JSON.parse(localStorage.getItem(rsvpNamesStorageKey) || '[]');
+    } catch {
+      savedNames = [];
+    }
+
+    if (savedNames.includes(normalizedName) && normalizedName !== submittedName) {
+      setSubmitError('This name has already been submitted. Please update the existing response instead.');
+      return;
+    }
+
     if (!rsvpScriptUrl) {
       setSubmitError('The RSVP form is not connected yet. Please try again later.');
       return;
@@ -143,6 +159,15 @@ function WeddingInvitation() {
         headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
         body: body.toString(),
       });
+      try {
+        localStorage.setItem(
+          rsvpNamesStorageKey,
+          JSON.stringify([...new Set([...savedNames, normalizedName])])
+        );
+      } catch {
+        // The RSVP can still be submitted when browser storage is unavailable.
+      }
+      setSubmittedName(normalizedName);
       setSubmitted(true);
     } catch (error) {
       setSubmitError('We could not send your RSVP. Please check your connection and try again.');
@@ -325,7 +350,7 @@ function WeddingInvitation() {
           {submitted ? (
             <div className="rsvp-success" role="status">
               <span>♥</span>
-              <h3>Thank you, {guestName}.</h3>
+              <h3>Thank you for your response.</h3>
               <p>
                 {attendance === 'yes'
                   ? 'We cannot wait to celebrate with you!'
