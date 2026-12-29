@@ -11,6 +11,25 @@ const attireColors = [
   { name: 'Plum', value: '#785861' },
 ];
 
+const slideshowPhotos = [
+  {
+    url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=88',
+    alt: 'A couple embracing in a garden',
+  },
+  {
+    url: 'https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1800&q=88',
+    alt: 'A newlywed couple walking together',
+  },
+  {
+    url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1800&q=88',
+    alt: 'A wedding couple celebrating outdoors',
+  },
+  {
+    url: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1800&q=88',
+    alt: 'Wedding guests celebrating together',
+  },
+];
+
 function WeddingInvitation() {
   const [attendance, setAttendance] = useState('');
   const [guestName, setGuestName] = useState('');
@@ -19,6 +38,7 @@ function WeddingInvitation() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [timeLeft, setTimeLeft] = useState({});
+  const [currentPhoto, setCurrentPhoto] = useState(0);
 
   useEffect(() => {
     const updateCountdown = () => {
@@ -33,6 +53,13 @@ function WeddingInvitation() {
 
     updateCountdown();
     const timer = window.setInterval(updateCountdown, 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setCurrentPhoto((photo) => (photo + 1) % slideshowPhotos.length);
+    }, 6000);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -83,8 +110,29 @@ function WeddingInvitation() {
   return (
     <main className="invitation">
       <section className="hero" id="home">
-        <div className="hero-photo" role="img" aria-label="A couple embracing in a garden" />
+        <div className="hero-photo">
+          {slideshowPhotos.map((photo, index) => (
+            <div
+              className={`hero-slide${index === currentPhoto ? ' active' : ''}`}
+              key={photo.url}
+              style={{ backgroundImage: `url("${photo.url}")` }}
+              role="img"
+              aria-label={photo.alt}
+            />
+          ))}
+        </div>
         <div className="hero-overlay" />
+        <div className="slideshow-dots" aria-label="Choose a wedding photo">
+          {slideshowPhotos.map((photo, index) => (
+            <button
+              key={photo.url}
+              className={index === currentPhoto ? 'active' : ''}
+              onClick={() => setCurrentPhoto(index)}
+              aria-label={`Show photo ${index + 1}: ${photo.alt}`}
+              aria-current={index === currentPhoto ? 'true' : undefined}
+            />
+          ))}
+        </div>
         <div className="hero-content">
           <p className="eyebrow">Together with their families</p>
           <h1><span>Remelyn</span><em>&amp;</em><span>Bryan</span></h1>
@@ -139,16 +187,16 @@ function WeddingInvitation() {
             <div className="detail-icon" aria-hidden="true">◷</div>
             <h3>Ceremony</h3>
             <p className="detail-time">3:30 PM</p>
-            <p>The Glass Garden<br />Lakeview Estate</p>
-            <p className="detail-address">1840 Willow Lane<br />Hudson, New York</p>
+            <p>Sta. Rita Parish<br />Quezon City</p>
+            {/* <p className="detail-address">1840 Willow Lane<br />Hudson, New York</p> */}
           </article>
           <article className="detail-card featured">
             <span className="detail-number">02</span>
             <div className="detail-icon" aria-hidden="true">✦</div>
             <h3>Reception</h3>
             <p className="detail-time">5:00 PM</p>
-            <p>Dinner &amp; Dancing<br />The Orangery</p>
-            <p className="detail-address">Black tie optional<br />Garden formal</p>
+            <p>Stalla Suites<br />Quezon City</p>
+            {/* <p className="detail-address">Black tie optional<br />Garden formal</p> */}
           </article>
         </div>
       </section>

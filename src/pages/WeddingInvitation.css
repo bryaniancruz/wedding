@@ -77,10 +77,58 @@
 .hero-photo {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgba(55,35,42,.12), rgba(55,35,42,.46)),
-    url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=88') center 58%/cover;
-  transform: scale(1.02);
+  background: #49343a;
+  overflow: hidden;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: -1px;
+  background-position: center 58%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 1.2s ease, transform 7s ease;
+}
+
+.hero-slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(55,35,42,.12), rgba(55,35,42,.46));
+}
+
+.hero-slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.slideshow-dots {
+  position: absolute;
+  z-index: 4;
+  right: 38px;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transform: translateY(-50%);
+}
+
+.slideshow-dots button {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color .3s ease, transform .3s ease;
+}
+
+.slideshow-dots button.active {
+  background: white;
+  transform: scale(1.25);
 }
 
 .hero-overlay {
@@ -682,36 +730,96 @@
   }
 
   .hero {
-    min-height: 620px;
+    min-height: 560px;
+    height: 100svh;
+    max-height: 780px;
   }
 
   .hero-overlay {
-    inset: 68px 0 0;
+    inset: 12px;
+    margin: 0;
+  }
+
+  .slideshow-dots {
+    right: 20px;
+    gap: 14px;
+  }
+
+  .slideshow-dots button {
+    width: 11px;
+    height: 11px;
+  }
+
+  .hero-content {
+    width: calc(100% - 56px);
+    margin-top: 20px;
+  }
+
+  .eyebrow {
+    margin-bottom: 16px;
+    padding: 0 12px;
+    font-size: 9px;
+    line-height: 1.6;
+    letter-spacing: 2.8px;
   }
 
   .hero h1 {
     flex-direction: column;
     gap: 2px;
-    font-size: clamp(68px, 22vw, 92px);
-    line-height: .76;
+    font-size: clamp(62px, 22vw, 88px);
+    line-height: .72;
+    letter-spacing: -3px;
   }
 
   .hero h1 em {
-    height: 46px;
+    height: 40px;
+    font-size: .62em;
+  }
+
+  .hero-rule {
+    gap: 10px;
+    margin: 26px auto 18px;
+    font-size: 16px;
   }
 
   .hero-rule i {
-    width: 24px;
+    width: 22px;
+  }
+
+  .hero-date {
+    padding: 0 16px;
+    font-size: 10px;
+    line-height: 1.8;
+    letter-spacing: 2.2px;
+  }
+
+  .scroll-cue {
+    bottom: 22px;
+  }
+
+  .scroll-cue i {
+    height: 30px;
   }
 
   .story-section {
-    min-height: 560px;
+    min-height: 0;
+    padding: 76px 22px 82px;
+  }
+
+  .story-section h2,
+  .details-heading h2,
+  .rsvp-panel h2,
+  .attire-section h2 {
+    font-size: clamp(42px, 13vw, 58px);
   }
 
   .story-copy {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 18px;
     max-width: 460px;
+    margin: 30px auto 26px;
+    font-size: 18px;
+    line-height: 1.55;
   }
 
   .botanical {
@@ -722,8 +830,21 @@
     padding: 80px 20px;
   }
 
+  .countdown-item strong {
+    font-size: 32px;
+  }
+
+  .countdown-item span {
+    font-size: 8px;
+    letter-spacing: 1.4px;
+  }
+
   .attire-section {
     padding: 76px 20px 82px;
+  }
+
+  .attire-intro {
+    font-size: 18px;
   }
 
   .attire-palette {
@@ -771,6 +892,72 @@
   }
 
   .rsvp-panel {
+    min-height: 0;
+    padding: 68px 22px 76px;
+  }
+
+  .rsvp-panel form {
+    margin-top: 28px;
+  }
+
+  .rsvp-panel fieldset {
+    grid-template-columns: 1fr;
+  }
+
+  .choice {
+    height: 46px;
+  }
+
+  .invitation footer {
+    height: 140px;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero {
     min-height: 520px;
+  }
+
+  .hero-content {
+    width: calc(100% - 42px);
+  }
+
+  .hero h1 {
+    font-size: clamp(58px, 21vw, 76px);
+  }
+
+  .hero-rule {
+    font-size: 15px;
+  }
+
+  .slideshow-dots {
+    right: 14px;
+  }
+
+  .details-section,
+  .attire-section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .countdown {
+    margin-left: -8px;
+    margin-right: -8px;
+  }
+
+  .countdown-item strong {
+    font-size: 28px;
+  }
+
+  .attire-palette {
+    gap: 20px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide,
+  .scroll-cue i {
+    transition: none;
+    animation: none;
   }
 }

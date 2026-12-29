@@ -84,7 +84,7 @@ function App() {
           }}
         >
           {showHrisShell && <Toolbar />}
-          <Box sx={{ width: '100%', maxWidth: '100%', mx: 0, px: { xs: 1, sm: 2 } }}>
+          <Box sx={{ width: '100%', maxWidth: '100%', mx: 0, px: showHrisShell ? { xs: 1, sm: 2 } : 0 }}>
             <Routes>
               <Route
                 path="/"
