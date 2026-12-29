@@ -2,6 +2,16 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Connect wedding RSVPs to Google Sheets
+
+1. Create or open the spreadsheet where you want to collect responses, then choose **Extensions → Apps Script**.
+2. Replace the editor contents with [`google-apps-script/Code.gs`](./google-apps-script/Code.gs) and save.
+3. Choose **Deploy → New deployment → Web app**. Set **Execute as** to your account and access to **Anyone**, authorize it, and deploy. Copy the web app URL ending in `/exec`.
+4. Create `.env.production.local` in the project root and set `REACT_APP_RSVP_SCRIPT_URL` to that URL. This file is ignored by Git.
+5. Run `npm run deploy` to publish the configured invitation.
+
+The first RSVP creates the `Submitted At`, `Guest Name`, `Attendance`, and `Contact Number` headers automatically. Contact number is optional. The web app URL is public; do not put credentials or sensitive data in it.
+
 ## Available Scripts
 
 In the project directory, you can run:

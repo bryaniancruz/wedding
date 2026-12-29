@@ -1,12 +1,23 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import './WeddingInvitation.css';
 
-const weddingDate = new Date('2027-06-14T15:30:00');
+const weddingDate = new Date('2027-09-11T15:30:00');
+const rsvpScriptUrl = process.env.REACT_APP_RSVP_SCRIPT_URL;
+const attireColors = [
+  { name: 'Dusty Rose', value: '#C58F93' },
+  { name: 'Mauve', value: '#A9818D' },
+  { name: 'Terracotta', value: '#B97763' },
+  { name: 'Rose Gold', value: '#B77C7D' },
+  { name: 'Plum', value: '#785861' },
+];
 
 function WeddingInvitation() {
   const [attendance, setAttendance] = useState('');
   const [guestName, setGuestName] = useState('');
+  const [contactNumber, setContactNumber] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [timeLeft, setTimeLeft] = useState({});
 
   useEffect(() => {
@@ -39,10 +50,34 @@ function WeddingInvitation() {
     document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handleRsvp = (event) => {
+  const handleRsvp = async (event) => {
     event.preventDefault();
-    if (!guestName.trim() || !attendance) return;
-    setSubmitted(true);
+    if (!guestName.trim() || !attendance || submitting) return;
+    if (!rsvpScriptUrl) {
+      setSubmitError('The RSVP form is not connected yet. Please try again later.');
+      return;
+    }
+
+    setSubmitting(true);
+    setSubmitError('');
+    try {
+      const body = new URLSearchParams({
+        name: guestName.trim(),
+        contactNumber: contactNumber.trim(),
+        attendance,
+      });
+      await fetch(rsvpScriptUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+        body: body.toString(),
+      });
+      setSubmitted(true);
+    } catch (error) {
+      setSubmitError('We could not send your RSVP. Please check your connection and try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -118,6 +153,28 @@ function WeddingInvitation() {
         </div>
       </section>
 
+      <section className="attire-section" aria-labelledby="attire-title">
+        <p className="section-kicker">Garden Formal</p>
+        <h2 id="attire-title">What to Wear</h2>
+        <p className="attire-intro">
+          Celebrate with us in warm, romantic tones inspired by our day.
+        </p>
+        <div className="attire-palette" aria-label="Suggested guest attire colors">
+          {attireColors.map((color) => (
+            <div className="attire-swatch" key={color.name}>
+              <span
+                className="swatch-color"
+                style={{ backgroundColor: color.value }}
+                role="img"
+                aria-label={`${color.name} color swatch`}
+              />
+              <span className="swatch-name">{color.name}</span>
+            </div>
+          ))}
+        </div>
+        <p className="attire-note">Kindly leave white and ivory for the couple.</p>
+      </section>
+
       <section className="rsvp-section" id="rsvp">
         <div className="rsvp-image" role="img" aria-label="Wedding tables set beneath an evening sky" />
         <div className="rsvp-panel">
@@ -146,6 +203,17 @@ function WeddingInvitation() {
                   required
                 />
               </label>
+              <label>
+                Contact number (optional)
+                <input
+                  type="tel"
+                  autoComplete="tel"
+                  value={contactNumber}
+                  onChange={(event) => setContactNumber(event.target.value)}
+                  placeholder="Include country code if possible"
+                  maxLength={30}
+                />
+              </label>
               <fieldset>
                 <legend>Will you be attending?</legend>
                 <label className="choice">
@@ -169,15 +237,18 @@ function WeddingInvitation() {
                   <span>Regretfully decline</span>
                 </label>
               </fieldset>
-              <button className="rsvp-button" type="submit">Send Response</button>
+              {submitError && <p className="rsvp-error" role="alert">{submitError}</p>}
+              <button className="rsvp-button" type="submit" disabled={submitting}>
+                {submitting ? 'Sending…' : 'Send Response'}
+              </button>
             </form>
           )}
         </div>
       </section>
 
       <footer>
-        <p>A &amp; J</p>
-        <span>14 · 06 · 2027</span>
+        <p>R <span>&amp;</span> B</p>
+        <span>11 · 09 · 2027</span>
       </footer>
     </main>
   );
