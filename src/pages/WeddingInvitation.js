@@ -24,6 +24,52 @@ const attireColors = [
   { name: 'Plum', value: '#785861' },
 ];
 
+function CoupleBearAnimation() {
+  return (
+    <div className="couple-bears" aria-label="Two animated bears holding hands" role="img">
+      <svg viewBox="0 0 360 210" aria-hidden="true">
+        <g className="bear bear-left">
+          <circle cx="112" cy="42" r="24" fill="#a66f4f" />
+          <circle cx="65" cy="42" r="24" fill="#a66f4f" />
+          <circle cx="88" cy="88" r="58" fill="#a66f4f" />
+          <circle cx="88" cy="74" r="40" fill="#b98160" />
+          <circle cx="112" cy="42" r="12" fill="#d2a58b" />
+          <circle cx="65" cy="42" r="12" fill="#d2a58b" />
+          <circle cx="74" cy="72" r="4" fill="#49343a" />
+          <circle cx="102" cy="72" r="4" fill="#49343a" />
+          <ellipse cx="88" cy="89" rx="14" ry="10" fill="#ead0c1" />
+          <circle cx="88" cy="84" r="5" fill="#49343a" />
+          <path d="M80 96 Q88 103 96 96" fill="none" stroke="#49343a" strokeWidth="3" strokeLinecap="round" />
+          <ellipse cx="88" cy="157" rx="51" ry="43" fill="#a66f4f" />
+          <ellipse cx="88" cy="158" rx="29" ry="31" fill="#d2a58b" />
+          <path d="M120 139 Q150 130 157 153" fill="none" stroke="#a66f4f" strokeWidth="18" strokeLinecap="round" />
+        </g>
+        <g className="bear bear-right">
+          <circle cx="296" cy="42" r="24" fill="#8d5f45" />
+          <circle cx="249" cy="42" r="24" fill="#8d5f45" />
+          <circle cx="272" cy="88" r="58" fill="#8d5f45" />
+          <circle cx="272" cy="74" r="40" fill="#ad7958" />
+          <circle cx="296" cy="42" r="12" fill="#cf9d80" />
+          <circle cx="249" cy="42" r="12" fill="#cf9d80" />
+          <circle cx="258" cy="72" r="4" fill="#49343a" />
+          <circle cx="286" cy="72" r="4" fill="#49343a" />
+          <ellipse cx="272" cy="89" rx="14" ry="10" fill="#e5c3b1" />
+          <circle cx="272" cy="84" r="5" fill="#49343a" />
+          <path d="M264 96 Q272 103 280 96" fill="none" stroke="#49343a" strokeWidth="3" strokeLinecap="round" />
+          <ellipse cx="272" cy="157" rx="51" ry="43" fill="#8d5f45" />
+          <ellipse cx="272" cy="158" rx="29" ry="31" fill="#cf9d80" />
+          <path d="M240 139 Q210 130 203 153" fill="none" stroke="#8d5f45" strokeWidth="18" strokeLinecap="round" />
+        </g>
+        <path className="joined-hands" d="M157 153 Q180 163 203 153" fill="none" stroke="#d2a58b" strokeWidth="14" strokeLinecap="round" />
+        <g className="floating-hearts" fill="#b77c7d">
+          <path d="M180 26 C180 12 198 12 198 26 C198 40 180 48 180 48 C180 48 162 40 162 26 C162 12 180 12 180 26 Z" />
+          <path d="M218 58 C218 49 230 49 230 58 C230 67 218 73 218 73 C218 73 206 67 206 58 C206 49 218 49 218 58 Z" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 const slideshowPhotos = [
   {
     url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=88',
@@ -217,6 +263,7 @@ function WeddingInvitation() {
       <section className="story-section" id="story">
         <div className="botanical botanical-left" aria-hidden="true" />
         <div className="botanical botanical-right" aria-hidden="true" />
+        <CoupleBearAnimation />
         <p className="section-kicker">Our Story</p>
         <h2>It started with a hello</h2>
         <div className="story-copy">
