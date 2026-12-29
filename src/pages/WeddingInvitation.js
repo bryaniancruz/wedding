@@ -3,6 +3,18 @@ import './WeddingInvitation.css';
 
 const weddingDate = new Date('2027-09-11T15:30:00');
 const rsvpScriptUrl = process.env.REACT_APP_RSVP_SCRIPT_URL;
+const ceremonyMapUrl =
+  'https://www.google.com/maps?q=Sta.%20Rita%20de%20Cascia%20Parish%20(Diocese%20of%20Cubao)&z=15&output=embed';
+const ceremonyDirectionsUrl =
+  'https://www.google.com/maps/search/?api=1&query=Sta.%20Rita%20de%20Cascia%20Parish%20(Diocese%20of%20Cubao)';
+const receptionMapUrl =
+  'https://www.google.com/maps?q=Stalla%20Suites%20Events%20Place&z=15&output=embed';
+const receptionDirectionsUrl =
+  'https://www.google.com/maps/search/?api=1&query=Stalla%20Suites%20Events%20Place';
+const ceremonyWazeUrl =
+  'https://waze.com/ul?q=Sta.%20Rita%20de%20Cascia%20Parish%20(Diocese%20of%20Cubao)&navigate=yes';
+const receptionWazeUrl =
+  'https://waze.com/ul?q=Stalla%20Suites%20Events%20Place&navigate=yes';
 const attireColors = [
   { name: 'Dusty Rose', value: '#C58F93' },
   { name: 'Mauve', value: '#A9818D' },
@@ -187,7 +199,7 @@ function WeddingInvitation() {
             <div className="detail-icon" aria-hidden="true">◷</div>
             <h3>Ceremony</h3>
             <p className="detail-time">3:30 PM</p>
-            <p>Sta. Rita Parish<br />Quezon City</p>
+            <p>Sta. Rita de Cascia Parish<br />Diocese of Cubao</p>
             {/* <p className="detail-address">1840 Willow Lane<br />Hudson, New York</p> */}
           </article>
           <article className="detail-card featured">
@@ -195,8 +207,58 @@ function WeddingInvitation() {
             <div className="detail-icon" aria-hidden="true">✦</div>
             <h3>Reception</h3>
             <p className="detail-time">5:00 PM</p>
-            <p>Stalla Suites<br />Quezon City</p>
+            <p>Stalla Suites Events Place</p>
             {/* <p className="detail-address">Black tie optional<br />Garden formal</p> */}
+          </article>
+        </div>
+
+        <div className="location-maps" aria-label="Wedding location maps">
+          <article className="location-map">
+            <div className="location-map-heading">
+              <div>
+                <p className="section-kicker">Church</p>
+                <h3>Sta. Rita de Cascia Parish (Diocese of Cubao)</h3>
+              </div>
+              <div className="location-links">
+                <a href={ceremonyDirectionsUrl} target="_blank" rel="noreferrer">
+                  Google Maps
+                </a>
+                <a href={ceremonyWazeUrl} target="_blank" rel="noreferrer">
+                  Waze
+                </a>
+              </div>
+            </div>
+            <iframe
+              title="Map of Sta. Rita de Cascia Parish, Diocese of Cubao"
+              src={ceremonyMapUrl}
+              loading="eager"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </article>
+
+          <article className="location-map">
+            <div className="location-map-heading">
+              <div>
+                <p className="section-kicker">Reception</p>
+                <h3>Stalla Suites Events Place</h3>
+              </div>
+              <div className="location-links">
+                <a href={receptionDirectionsUrl} target="_blank" rel="noreferrer">
+                  Google Maps
+                </a>
+                <a href={receptionWazeUrl} target="_blank" rel="noreferrer">
+                  Waze
+                </a>
+              </div>
+            </div>
+            <iframe
+              title="Map of Stalla Suites Events Place"
+              src={receptionMapUrl}
+              loading="eager"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
           </article>
         </div>
       </section>
