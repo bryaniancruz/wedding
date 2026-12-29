@@ -4,7 +4,6 @@ import './WeddingInvitation.css';
 const weddingDate = new Date('2027-06-14T15:30:00');
 
 function WeddingInvitation() {
-  const [activeSection, setActiveSection] = useState('home');
   const [attendance, setAttendance] = useState('');
   const [guestName, setGuestName] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -37,7 +36,6 @@ function WeddingInvitation() {
   );
 
   const scrollToSection = (sectionId) => {
-    setActiveSection(sectionId);
     document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
   };
 
@@ -49,27 +47,6 @@ function WeddingInvitation() {
 
   return (
     <main className="invitation">
-      <nav className="invitation-nav" aria-label="Invitation sections">
-        <button className="nav-monogram" onClick={() => scrollToSection('home')} aria-label="Back to top">
-          A <span>&amp;</span> J
-        </button>
-        <div className="nav-links">
-          {[
-            ['story', 'Our Story'],
-            ['details', 'Details'],
-            ['rsvp', 'RSVP'],
-          ].map(([id, label]) => (
-            <button
-              key={id}
-              className={activeSection === id ? 'active' : ''}
-              onClick={() => scrollToSection(id)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </nav>
-
       <section className="hero" id="home">
         <div className="hero-photo" role="img" aria-label="A couple embracing in a garden" />
         <div className="hero-overlay" />
